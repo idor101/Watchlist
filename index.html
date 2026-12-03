@@ -56,6 +56,7 @@ button.ghost{font:inherit;border:1px solid var(--line);border-radius:10px;paddin
 .seg{display:flex;gap:8px;margin-bottom:12px}
 .seg button{display:flex;align-items:center;justify-content:center;gap:8px;flex:1;font:inherit;font-weight:600;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--muted);cursor:pointer}
 .seg svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.seg .n{font-weight:400;font-size:.85rem;opacity:.8}
 .seg button.on{background:var(--grad);color:#fff;border-color:transparent}
 .mform{display:flex;flex-direction:column;gap:10px;margin-top:12px}
 .mform .two{display:flex;gap:10px}
@@ -89,7 +90,7 @@ button.ghost{font:inherit;border:1px solid var(--line);border-radius:10px;paddin
         <button class="primary" id="mSave">שמור כותר</button>
       </div>
     </section>
-    <div class="seg" id="typeSeg"><button data-type="movie"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="10.5" width="18" height="10.5" rx="2"/><path d="M3 10.5L2.2 6.2l18.4-3.3.8 4.3z"/><path d="M7.2 9.7L5.8 5.6M12.2 8.8l-1.4-4.1M17.2 7.9l-1.4-4.1"/></svg>סרטים</button><button data-type="tv"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="7" width="19" height="13" rx="2"/><path d="M8 3l4 4 4-4"/></svg>סדרות</button></div>
+    <div class="seg" id="typeSeg"><button data-type="movie"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="10.5" width="18" height="10.5" rx="2"/><path d="M3 10.5L2.2 6.2l18.4-3.3.8 4.3z"/><path d="M7.2 9.7L5.8 5.6M12.2 8.8l-1.4-4.1M17.2 7.9l-1.4-4.1"/></svg>סרטים<span class="n" id="nMovie"></span></button><button data-type="tv"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="7" width="19" height="13" rx="2"/><path d="M8 3l4 4 4-4"/></svg>סדרות<span class="n" id="nTv"></span></button></div>
     <div class="filters">
       <select id="fGenre"><option value="">כל הז'אנרים</option></select>
       <select id="fProv"><option value="">כל השירותים</option></select>
@@ -243,6 +244,8 @@ function fillSelect(sel, values, allLabel) {
 function render() {
   fillSelect($('fGenre'), new Set(list.flatMap(x => x.genres)), 'כל הז\'אנרים');
   fillSelect($('fProv'), new Set(list.flatMap(x => x.flat)), 'כל השירותים');
+  $('nMovie').textContent = `(${list.filter(x => x.type === 'movie').length})`;
+  $('nTv').textContent = `(${list.filter(x => x.type === 'tv').length})`;
   $('count').textContent = list.length ? `(${list.length})` : '';
   const t = typeFilter, g = $('fGenre').value, pv = $('fProv').value, so = $('fSort').value;
   const shown = list.filter(x =>
