@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0f0f12">
+<meta name="theme-color" content="#0c0e1f">
 <title>רשימת צפייה</title>
 <style>
-:root{color-scheme:dark;--bg:#0f0f12;--card:#16161a;--text:#f2f2f4;--muted:#9c9ca6;--accent:#f2b14c;--accent-text:#2b1b00;--line:#2a2a31;--chip:#23232a;--outline:#4a4a54}
+:root{color-scheme:dark;--bg:#0c0e1f;--card:#141733;--text:#eef0ff;--muted:#9aa0c8;--accent:#8b7cf6;--accent-text:#fff;--line:#262a52;--chip:#1d2146;--outline:#3b4180;--grad:linear-gradient(135deg,#4f8cff,#8b5cf6)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
 [hidden]{display:none!important}
-header{position:sticky;top:0;z-index:5;background:rgba(15,15,18,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+header{position:sticky;top:0;z-index:5;background:rgba(12,14,31,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .bar{max-width:760px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
 h1{font-size:1.3rem;margin:0;font-weight:600}
 .count{color:var(--muted);font-size:.85rem;font-weight:400;margin-inline-start:6px}
@@ -21,7 +21,7 @@ main{max-width:760px;margin:0 auto;padding:16px}
 textarea,input,select{width:100%;font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px 12px;outline:none}
 textarea:focus,input:focus,select:focus{border-color:var(--accent)}
 textarea{min-height:78px;resize:vertical}
-button.primary,a.primary{display:inline-block;font:inherit;font-weight:600;border:0;border-radius:10px;padding:11px 18px;background:var(--accent);color:var(--accent-text);cursor:pointer;text-decoration:none;text-align:center}
+button.primary,a.primary{display:inline-block;font:inherit;font-weight:600;border:0;border-radius:10px;padding:11px 18px;background:var(--grad);color:#fff;cursor:pointer;text-decoration:none;text-align:center}
 button:disabled{opacity:.5}
 .add-row{display:flex;gap:10px;margin-top:10px;align-items:center}
 .add-row button{flex:none}
@@ -30,7 +30,6 @@ button:disabled{opacity:.5}
 .filters::-webkit-scrollbar{display:none}
 .filters select{width:auto;flex:none;border-radius:999px;padding:8px 14px;background:var(--card);font-size:.9rem}
 .card{display:flex;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:12px;position:relative}
-.card.watched .poster,.card.watched .info>*:not(.actions){opacity:.45}
 .poster{width:104px;flex:none;aspect-ratio:2/3;border-radius:8px;background:var(--chip);object-fit:cover}
 .info{min-width:0;flex:1;display:flex;flex-direction:column;gap:7px}
 .title{font-weight:600;font-size:1.1rem;line-height:1.25}
@@ -38,13 +37,13 @@ button:disabled{opacity:.5}
 .meta{color:var(--muted);font-size:.85rem}
 .chips{display:flex;flex-wrap:wrap;gap:5px}
 .chip{border:1px solid var(--outline);border-radius:999px;padding:1px 10px;font-size:.76rem}
-.chip.stream{background:var(--accent);color:var(--accent-text);border-color:var(--accent);border-radius:5px;font-weight:600}
-.label{color:var(--muted);font-size:.76rem;margin-bottom:3px}
-.cast{font-size:.86rem;color:#cfcfd6}
+.cast{font-size:.86rem;color:#cdd2f5}
 .actions{display:flex;gap:8px;margin-top:auto;padding-top:4px;flex-wrap:wrap}
 .actions a,.actions button{font:inherit;font-size:.84rem;padding:7px 13px;border-radius:8px;text-decoration:none;border:1px solid var(--line);cursor:pointer;background:var(--chip);color:var(--text)}
-.actions a.trailer{background:var(--text);color:#16161a;font-weight:600;border-color:var(--text)}
-.badge{position:absolute;top:10px;inset-inline-end:12px;background:var(--chip);border-radius:999px;font-size:.72rem;padding:2px 9px;color:var(--accent)}
+.actions a.trailer{background:var(--grad);color:#fff;font-weight:600;border-color:transparent}
+.actions button.del{margin-inline-start:auto;padding:7px 10px;display:grid;place-items:center;color:var(--muted)}
+.logos{display:flex;gap:6px;flex-wrap:wrap}
+.logo{width:36px;height:36px;border-radius:9px;object-fit:cover;background:var(--chip)}
 .empty{text-align:center;color:var(--muted);padding:48px 16px}
 .empty b{display:block;font-size:2.2rem;margin-bottom:6px}
 ol.steps{margin:8px 0 14px;padding-inline-start:20px;color:var(--muted);font-size:.93rem}
@@ -75,7 +74,6 @@ button.ghost{font:inherit;border:1px solid var(--line);border-radius:10px;paddin
       <select id="fType"><option value="">סרטים וסדרות</option><option value="movie">סרטים</option><option value="tv">סדרות</option></select>
       <select id="fGenre"><option value="">כל הז'אנרים</option></select>
       <select id="fProv"><option value="">כל השירותים</option></select>
-      <select id="fSeen"><option value="">הכל</option><option value="no">לא נצפו</option><option value="yes">נצפו</option></select>
     </div>
     <div id="list"></div>
   </main>
@@ -116,6 +114,7 @@ const lsSet = (k,v) => { try { localStorage.setItem(k,v); } catch(e){} };
 let list = [];
 try { list = JSON.parse(lsGet(LS_LIST) || '[]'); } catch(e){ list = []; }
 const save = () => lsSet(LS_LIST, JSON.stringify(list));
+const STREMIO = 'data:image/svg+xml,' + encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='#7b5bf5'/><path d='M25 18l22 14-22 14z' fill='#fff'/></svg>");
 const getKey = () => (lsGet(LS_KEY) || '').trim();
 
 async function api(path, params = {}) {
@@ -177,6 +176,7 @@ async function addOne(q) {
     cast: (d.credits?.cast || []).slice(0, 4).map(c => c.name),
     trailer: tr ? tr.key : null,
     flat: names(p.flatrate),
+    flatLogos: (p.flatrate || []).map(v => v.logo_path),
     other: [...new Set([...names(p.rent), ...names(p.buy)])],
     watched: false
   });
@@ -223,10 +223,9 @@ function render() {
   fillSelect($('fGenre'), new Set(list.flatMap(x => x.genres)), 'כל הז\'אנרים');
   fillSelect($('fProv'), new Set(list.flatMap(x => x.flat)), 'כל השירותים');
   $('count').textContent = list.length ? `(${list.length})` : '';
-  const t = $('fType').value, g = $('fGenre').value, pv = $('fProv').value, s = $('fSeen').value;
+  const t = $('fType').value, g = $('fGenre').value, pv = $('fProv').value;
   const shown = list.filter(x =>
-    (!t || x.type === t) && (!g || x.genres.includes(g)) && (!pv || x.flat.includes(pv)) &&
-    (!s || (s === 'yes') === !!x.watched));
+    (!t || x.type === t) && (!g || x.genres.includes(g)) && (!pv || x.flat.includes(pv)));
   if (!shown.length) {
     $('list').innerHTML = `<div class="empty"><b>🍿</b>${list.length ? 'אין כותרים שמתאימים לסינון' : 'הרשימה ריקה. הוסף כותר למעלה.'}</div>`;
     return;
@@ -238,10 +237,11 @@ function render() {
       ? `https://www.youtube.com/watch?v=${encodeURIComponent(x.trailer)}`
       : `https://www.youtube.com/results?search_query=${encodeURIComponent(x.orig + ' ' + x.year + ' trailer')}`;
     const stream = x.flat.length
-      ? x.flat.map(n => `<span class="chip stream">${esc(n)}</span>`).join('')
-      : (x.other.length ? `<span class="chip">להשכרה/קנייה: ${esc(x.other.slice(0, 3).join(', '))}</span>` : '<span class="chip">אין מידע בישראל</span>');
-    return `<article class="card ${x.watched ? 'watched' : ''}">
-      ${x.watched ? '<span class="badge">נצפה ✓</span>' : ''}
+      ? x.flat.map((n, i) => x.flatLogos?.[i]
+          ? `<img class="logo" src="https://image.tmdb.org/t/p/w92${x.flatLogos[i]}" alt="${esc(n)}" title="${esc(n)}">`
+          : `<span class="chip">${esc(n)}</span>`).join('')
+      : `<img class="logo" src="${STREMIO}" alt="Stremio" title="Stremio">`;
+    return `<article class="card">
       ${x.poster ? `<img class="poster" loading="lazy" alt="" src="https://image.tmdb.org/t/p/w342${x.poster}">` : '<div class="poster"></div>'}
       <div class="info">
         <div><div class="title">${esc(x.title)}</div>
@@ -249,11 +249,10 @@ function render() {
         <div class="meta">${esc(meta)}</div>
         ${x.genres.length ? `<div class="chips">${x.genres.map(v => `<span class="chip">${esc(v)}</span>`).join('')}</div>` : ''}
         ${x.cast.length ? `<div class="cast">${esc(x.cast.join(', '))}</div>` : ''}
-        <div><div class="label">איפה לצפות בישראל</div><div class="chips">${stream}</div></div>
+        <div class="logos">${stream}</div>
         <div class="actions">
           <a class="trailer" href="${trailer}" target="_blank" rel="noopener">▶ טריילר</a>
-          <button data-act="seen" data-id="${x.type}-${x.id}">${x.watched ? 'לא נצפה' : 'נצפה'}</button>
-          <button data-act="del" data-id="${x.type}-${x.id}">הסר</button>
+          <button class="del" data-act="del" data-id="${x.type}-${x.id}" aria-label="הסר" title="הסר"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 11v5M14 11v5"/></svg></button>
         </div>
       </div>
     </article>`;
@@ -266,10 +265,9 @@ $('list').addEventListener('click', e => {
   const i = list.findIndex(x => `${x.type}-${x.id}` === b.dataset.id);
   if (i < 0) return;
   if (b.dataset.act === 'del') { if (!confirm('להסיר מהרשימה?')) return; list.splice(i, 1); }
-  else list[i].watched = !list[i].watched;
   save(); render();
 });
-['fType', 'fGenre', 'fProv', 'fSeen'].forEach(id => $(id).addEventListener('change', render));
+['fType', 'fGenre', 'fProv'].forEach(id => $(id).addEventListener('change', render));
 $('add').addEventListener('click', addMany);
 
 /* הגדרות */
@@ -284,10 +282,27 @@ $('testKey').addEventListener('click', async () => {
   catch (e) { $('keyMsg').textContent = String(e.message) === '401' ? 'המפתח לא תקין.' : 'אין חיבור ל־TMDB (' + e.message + ').'; }
 });
 
+async function refreshProviders() {
+  if (!getKey()) return;
+  let changed = false;
+  for (const x of list) {
+    if (x.flatLogos) continue;
+    try {
+      const d = await api(`/${x.type}/${x.id}/watch/providers`);
+      const p = d.results?.IL || {};
+      x.flat = (p.flatrate || []).map(v => v.provider_name);
+      x.flatLogos = (p.flatrate || []).map(v => v.logo_path);
+      changed = true;
+    } catch (e) {}
+  }
+  if (changed) { save(); render(); }
+}
+
 $('key').value = getKey();
 if (!getKey() && !location.hash) location.hash = '#settings';
 route();
 render();
+refreshProviders();
 </script>
 </body>
 </html>
