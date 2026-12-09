@@ -67,6 +67,14 @@ button.ghost{font:inherit;border:1px solid var(--line);border-radius:10px;paddin
 .mform .two>*{flex:1;min-width:0}
 .mform textarea{min-height:60px}
 .notes{font-size:.86rem;color:#cdd2f5;white-space:pre-line;border-inline-start:2px solid var(--accent);padding-inline-start:8px}
+.hbtns{display:flex;gap:8px}
+.icon-btn svg.stroke{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.modal{position:fixed;inset:0;z-index:20;background:rgba(5,6,18,.72);display:flex;align-items:flex-end;justify-content:center}
+.sheet{width:100%;max-width:520px;max-height:92vh;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:18px 18px 0 0;padding:16px;padding-bottom:max(16px,env(safe-area-inset-bottom))}
+.sheet-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.sheet-head h2{font-size:1.1rem;margin:0}
+body.modal-open{overflow:hidden}
+@media(min-width:600px){.modal{align-items:center;padding:16px}.sheet{border-radius:18px}}
 </style>
 </head>
 <body>
@@ -75,13 +83,26 @@ button.ghost{font:inherit;border:1px solid var(--line);border-radius:10px;paddin
 <div id="home">
   <header><div class="bar">
     <h1><img src="icon.svg" alt="" width="30" height="30" style="vertical-align:-8px;margin-inline-end:8px;border-radius:8px">רשימת צפייה<span class="count" id="count"></span></h1>
-    <a class="icon-btn" href="#settings" aria-label="הגדרות" title="הגדרות">
+    <div class="hbtns"><button class="icon-btn" id="openAdd" aria-label="הוספת כותר" title="הוספת כותר"><svg class="stroke" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><a class="icon-btn" href="#settings" aria-label="הגדרות" title="הגדרות">
       <svg viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.488.488 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
-    </a>
+    </a></div>
   </div></header>
   <main>
-    <section class="panel">
-      <textarea id="input" placeholder="שם כותר, או כמה כותרים – כל אחד בשורה חדשה&#10;עברית או אנגלית. אפשר להוסיף שנה: Dune 2021"></textarea>
+    <div class="seg" id="typeSeg"><button data-type="movie"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="10.5" width="18" height="10.5" rx="2"/><path d="M3 10.5L2.2 6.2l18.4-3.3.8 4.3z"/><path d="M7.2 9.7L5.8 5.6M12.2 8.8l-1.4-4.1M17.2 7.9l-1.4-4.1"/></svg>סרטים<span class="n" id="nMovie"></span></button><button data-type="tv"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="7" width="19" height="13" rx="2"/><path d="M8 3l4 4 4-4"/></svg>סדרות<span class="n" id="nTv"></span></button></div>
+    <div class="filters">
+      <select id="fGenre"><option value="">כל הז'אנרים</option></select>
+      <select id="fProv"><option value="">כל השירותים</option></select>
+      <select id="fSort"><option value="">הוספו לאחרונה</option><option value="new">שנה: מהחדש לישן</option><option value="old">שנה: מהישן לחדש</option></select>
+    </div>
+    <div id="list"></div>
+  </main>
+</div>
+
+<!-- חלון הוספת כותר -->
+<div id="modal" class="modal" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="הוספת כותר">
+    <div class="sheet-head"><h2>הוספת כותר</h2><button class="icon-btn" id="closeAdd" aria-label="סגור" title="סגור" style="font-size:1.3rem">✕</button></div>
+    <textarea id="input" placeholder="שם כותר, או כמה כותרים – כל אחד בשורה חדשה&#10;עברית או אנגלית. אפשר להוסיף שנה: Dune 2021"></textarea>
       <div class="add-row"><button class="primary" id="add">הוסף</button><button class="ghost" id="manualToggle">הוספה ידנית</button><div id="status"></div></div>
       <div class="mform" id="manual" hidden>
         <input id="mTitle" placeholder="שם הכותר" autocomplete="off">
@@ -93,15 +114,8 @@ button.ghost{font:inherit;border:1px solid var(--line);border-radius:10px;paddin
         <textarea id="mNotes" placeholder="הערות"></textarea>
         <button class="primary" id="mSave">שמור כותר</button>
       </div>
-    </section>
-    <div class="seg" id="typeSeg"><button data-type="movie"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="10.5" width="18" height="10.5" rx="2"/><path d="M3 10.5L2.2 6.2l18.4-3.3.8 4.3z"/><path d="M7.2 9.7L5.8 5.6M12.2 8.8l-1.4-4.1M17.2 7.9l-1.4-4.1"/></svg>סרטים<span class="n" id="nMovie"></span></button><button data-type="tv"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="7" width="19" height="13" rx="2"/><path d="M8 3l4 4 4-4"/></svg>סדרות<span class="n" id="nTv"></span></button></div>
-    <div class="filters">
-      <select id="fGenre"><option value="">כל הז'אנרים</option></select>
-      <select id="fProv"><option value="">כל השירותים</option></select>
-      <select id="fSort"><option value="">הוספו לאחרונה</option><option value="new">שנה: מהחדש לישן</option><option value="old">שנה: מהישן לחדש</option></select>
-    </div>
-    <div id="list"></div>
-  </main>
+    
+  </div>
 </div>
 
 <!-- הגדרות -->
@@ -160,6 +174,7 @@ function route() {
   const s = location.hash === '#settings';
   $('home').hidden = s;
   $('settings').hidden = !s;
+  if (s) closeModal();
   window.scrollTo(0, 0);
 }
 window.addEventListener('hashchange', route);
@@ -211,7 +226,7 @@ async function addOne(q) {
 }
 
 async function addMany() {
-  if (!getKey()) { location.hash = '#settings'; return; }
+  if (!getKey()) { closeModal(); location.hash = '#settings'; return; }
   const raw = $('input').value.trim();
   if (!raw) return;
   const items = (raw.includes('\n') ? raw.split('\n') : raw.split(/[;,]/)).map(s => s.trim()).filter(Boolean);
@@ -248,10 +263,11 @@ function fillSelect(sel, values, allLabel) {
 function render() {
   fillSelect($('fGenre'), new Set(list.flatMap(x => x.genres)), 'כל הז\'אנרים');
   fillSelect($('fProv'), new Set(list.flatMap(x => x.flat)), 'כל השירותים');
-  $('nMovie').textContent = `(${list.filter(x => x.type === 'movie').length})`;
-  $('nTv').textContent = `(${list.filter(x => x.type === 'tv').length})`;
   $('count').textContent = list.length ? `(${list.length})` : '';
   const t = typeFilter, g = $('fGenre').value, pv = $('fProv').value, so = $('fSort').value;
+  const base = list.filter(x => (!g || x.genres.includes(g)) && (!pv || x.flat.includes(pv)));
+  $('nMovie').textContent = `(${base.filter(x => x.type === 'movie').length})`;
+  $('nTv').textContent = `(${base.filter(x => x.type === 'tv').length})`;
   const shown = list.filter(x =>
     (!t || x.type === t) && (!g || x.genres.includes(g)) && (!pv || x.flat.includes(pv)));
   if (so) shown.sort((a, b) => {
@@ -310,6 +326,12 @@ $('typeSeg').addEventListener('click', e => {
   typeFilter = typeFilter === b.dataset.type ? '' : b.dataset.type;
   render();
 });
+function openModal() { $('modal').hidden = false; document.body.classList.add('modal-open'); setTimeout(() => $('input').focus(), 50); }
+function closeModal() { $('modal').hidden = true; document.body.classList.remove('modal-open'); }
+$('openAdd').addEventListener('click', openModal);
+$('closeAdd').addEventListener('click', closeModal);
+$('modal').addEventListener('click', e => { if (e.target === $('modal')) closeModal(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
 $('manualToggle').addEventListener('click', () => { $('manual').hidden = !$('manual').hidden; });
 $('mSave').addEventListener('click', () => {
   const title = $('mTitle').value.trim();
@@ -324,7 +346,8 @@ $('mSave').addEventListener('click', () => {
   save();
   ['mTitle', 'mYear', 'mGenre', 'mNotes'].forEach(id => $(id).value = '');
   $('manual').hidden = true;
-  $('status').textContent = 'הכותר נוסף.';
+  $('status').textContent = '';
+  closeModal();
   render();
 });
 
